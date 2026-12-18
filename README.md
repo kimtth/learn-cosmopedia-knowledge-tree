@@ -1,12 +1,12 @@
 # Knowledge Tree
 
-> 🌐 [Website](https://kimtth.github.io/learn-knowledge-tree-anything/)🔹Part of [Cosmopedia](https://github.com/kimtth/learn-cosmopedia-dist), a multilingual concise encyclopedia project.
+> 🌐 [Website](https://kimtth.github.io/learn-cosmopedia-knowledge-tree//)🔹Part of [Cosmopedia](https://github.com/kimtth/learn-cosmopedia-pub), a multilingual concise encyclopedia project.
 
 Knowledge Tree maps how ideas developed and thinkers influenced one another over time in one chart per subject, with related people, buildings, artworks, and Wikipedia links in multiple languages.
 
 <div align="center">
 
-<!-- [Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 59-subject dropdown, explore five periods of computing history, and preview four languages. -->
+<!-- [Watch or download the MP4 demo](screenshots/knowledge-tree-demo.mp4) · Browse the 59-subject explorer, explore five periods of computing history, and preview four languages. -->
 
 <table>
   <tr>
@@ -30,10 +30,6 @@ Knowledge Tree maps how ideas developed and thinkers influenced one another over
 
 For example, the computer science chart connects Jacquard's punched-card loom to Babbage's Analytical Engine, then to Ada Lovelace's notes on the machine. The timeline shows when each appeared. The links show how a technique from weaving became part of a design for a general-purpose computer.
 
-Solid lines mark source-documented connections; dotted lines mark researched or inferred connections.
-
-Hover over a person to highlight connections; select a person, building, or artwork for details and Wikipedia links. Switch languages without losing your place.
-
 ## Subjects & Sources
 
 Browse **59 subjects**, grouped by area from most to least populated, with subjects alphabetized within each group.
@@ -42,9 +38,9 @@ Browse **59 subjects**, grouped by area from most to least populated, with subje
 | --- | --- | --- |
 | 1. Academic Disciplines<br>2. Cultural Anthropology<br>3. Economics<br>4. Educational Theory<br>5. International Relations<br>6. Legal Scholarship<br>7. Linguistics<br>8. Management Studies<br>9. Military Strategy<br>10. Political Science<br>11. Psychoanalysis<br>12. Psychology<br>13. Sociology | 14. Bible<br>15. Buddhist Thought<br>16. Chinese Thought<br>17. Christian Denominations<br>18. Christian Theology<br>19. Greek and Roman Mythology<br>20. Indian Philosophy<br>21. Islamic Philosophy<br>22. Korean Thought<br>23. Myth Studies<br>24. Philosophy of Science<br>25. Religious Studies<br>26. Western Philosophy | 27. Astronomy<br>28. Biology<br>29. Chemistry<br>30. Geography<br>31. Geologic Time Scale<br>32. Geology<br>33. Medicine<br>34. Modern Biology<br>35. Neuroscience<br>36. Physics<br>37. Tree of Life |
 
-| Arts & Literature | Mathematics, Computing & Engineering | History & Civilizations |
+| Arts & Literature | Mathematics, <br> Computing & Engineering | History & Civilizations |
 | --- | --- | --- |
-| 38. Architecture<br>39. Art History<br>40. Art Styles<br>41. Cinema<br>42. Dance<br>43. Japanese Cinema<br>44. Literature<br>45. Modern and Contemporary Japanese Literature<br>46. Music<br>47. Photography<br>48. Theatre | 49. Computer Science<br>50. Engineering<br>51. Engineering Mathematics<br>52. Logic<br>53. Mathematics<br>54. Statistics | 55. Archaeology<br>56. Chinese Dynasties<br>57. Historiography<br>58. Language Families<br>59. World History |
+| 38. Architecture<br>39. Art History<br>40. Art Styles<br>41. Cinema<br>42. Dance<br>43. Japanese Cinema<br>44. Literature<br>45. Japanese Literature<br>46. Music<br>47. Photography<br>48. Theatre | 49. Computer Science<br>50. Engineering<br>51. Engineering Mathematics<br>52. Logic<br>53. Mathematics<br>54. Statistics | 55. Archaeology<br>56. Chinese Dynasties<br>57. Historiography<br>58. Language Families<br>59. World History |
 
 ### Sources
 

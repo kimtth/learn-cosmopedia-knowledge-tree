@@ -59,6 +59,9 @@ title: History of Chinese Dynasties (Complete)
 %% Reference: https://en.wikipedia.org/wiki/Qing_dynasty
 %% Reference: https://en.wikipedia.org/wiki/1911_Revolution
 %% Reference: https://en.wikipedia.org/wiki/Republic_of_China_(1912–1949)
+%% Reference: https://en.wikipedia.org/wiki/China
+%% Reference: https://en.wikipedia.org/wiki/Chinese_Civil_War
+%% Reference: https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China
 %% Reference: https://en.wikipedia.org/wiki/Sun_Yat-sen
 %% The chart is grouped into six periods. Dynasties that coexisted, such as the Song with the Liao, Western Xia and Jin, are shown side by side. Founders who have their own articles are shown as person nodes. Solid lines are relations described in the sources. Dotted lines are not described directly in the sources. They were added from context and research.
 %% The Xia is known only from later texts; many scholars consider it legendary, while most Chinese archaeologists link it to the Erlitou culture. Its dates follow the Xia–Shang–Zhou Chronology Project and are marked as debated. Early Shang dates are also uncertain.
@@ -108,7 +111,7 @@ flowchart TB
         Genghis["Genghis Khan (c. 1162–1227)<br/>Founds the Mongol Empire (1206) · attacks the Western Xia and the Jin"]
     end
 
-    subgraph P6["Yuan, Ming and Qing to the Republic (1271–1912)"]
+    subgraph P6["Yuan, Ming and Qing to modern China (1271–present)"]
         Kublai["Kublai Khan (1215–1294)<br/>Grandson of Genghis Khan · proclaims the Great Yuan in 1271"]
         Yuan["Yuan dynasty (1271–1368)<br/>Mongol-led · first non-Han dynasty to rule all of China proper · capital Dadu"]
         Hongwu["Hongwu Emperor (1328–1398)<br/>Zhu Yuanzhang · Red Turban rebel · founds the Ming in 1368"]
@@ -116,7 +119,8 @@ flowchart TB
         Nurhaci["Nurhaci (1559–1626)<br/>Unites the Jurchens · Eight Banners · founds the Later Jin in 1616"]
         Qing["Qing dynasty (1636/1644–1912)<br/>Manchu-led · Hong Taiji names it Qing (1636) · takes Beijing (1644)<br/>Opium Wars · Taiping Rebellion"]
         SunYatsen["Sun Yat-sen (1866–1925)<br/>Tongmenghui · first provisional president (1912) · Three Principles of the People"]
-        ROC["Republic of China (1912–1949)<br/>1911 Revolution · Puyi abdicates (1912) · Beiyang government · Kuomintang"]
+        RepublicanEra["Republican era in mainland China (1912–1949)<br/>1911 Revolution · Puyi abdicates (1912) · Beiyang and Nationalist governments"]
+        PRC["People's Republic of China (1949–present)<br/>Proclaimed 1 October 1949 in Beijing<br/>Mao Zedong · Chinese Communist Party"]
     end
 
     Xia -->|"traditional succession"| Shang
@@ -165,6 +169,7 @@ flowchart TB
     JinJ -->|"name of the Later Jin"| Nurhaci
     Nurhaci -->|"son Hong Taiji proclaims the Qing"| Qing
     Ming -->|"Beijing taken (1644)"| Qing
-    Qing -->|"1911 Revolution · abdication (1912)"| ROC
-    SunYatsen -->|"proclaims the Republic"| ROC
+    Qing -->|"1911 Revolution · abdication (1912)"| RepublicanEra
+    SunYatsen -->|"first provisional president (1912)"| RepublicanEra
+    RepublicanEra -->|"Communist victory in the civil war · PRC proclaimed (1949)"| PRC
 ```

@@ -95,7 +95,7 @@
     box-shadow:0 2px 6px color-mix(in srgb, var(--tree-accent) 30%, transparent);
   }
   .tree-mark svg { width:22px; height:22px; }
-  #diagram { max-width:min(300px, 30vw); }
+  #chartTitle { max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--cp-text-muted); font-size:13px; }
   select, input, button { font:inherit; font-size:13px; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
   button { cursor:pointer; }
   button:hover { background:#f0f4fa; }
@@ -136,8 +136,8 @@
   #cy { position:absolute; inset:0; touch-action:none; }
   #zoom { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; gap:4px; }
   #zoom button { width:34px; height:34px; font-size:18px; padding:0; box-shadow:0 1px 3px rgba(0,0,0,.15); }
-  aside { width:330px; background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:14px; font-size:13px; line-height:1.5; }
-  body.hide-info aside { display:none; }
+  #info { flex:none; width:330px; background:var(--panel); border-left:1px solid var(--line); overflow:auto; padding:14px; font-size:13px; line-height:1.5; }
+  body.hide-info #info { display:none; }
   aside h2 { font-size:16px; margin:2px 0 8px; }
   aside img.portrait { width:120px; border:1px solid var(--line); border-radius:6px; }
   aside .muted { color:var(--muted); }
@@ -159,6 +159,48 @@
     background:var(--cp-surface); color:var(--cp-text-muted); border-top:1px solid var(--cp-border);
   }
   footer a { color:var(--cp-link); }
+  #main { position:relative; }
+  #explorer {
+    display:flex; flex-direction:column; flex:none; width:288px; min-height:0;
+    background:var(--cp-bg-elevated); color:var(--cp-text); border-right:1px solid var(--cp-border);
+    font:13px/1.5 "Segoe UI",Aptos,Calibri,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  body.hide-explorer #explorer { display:none; }
+  .explorer-head { flex:none; padding:16px 12px 12px; border-bottom:1px solid var(--cp-border); }
+  .explorer-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+  .explorer-heading h2 { margin:0; font-size:14px; font-weight:650; }
+  #explorerCount, .folder-count { color:var(--cp-text-soft); font-size:12px; font-variant-numeric:tabular-nums; }
+  .explorer-search { display:flex; align-items:center; gap:8px; padding:0 10px; border:1px solid var(--cp-border); border-radius:0.625rem; background:var(--cp-surface); }
+  .explorer-search:focus-within { outline:2px solid var(--cp-accent); outline-offset:2px; }
+  .explorer-search svg { flex:none; width:16px; height:16px; color:var(--cp-text-muted); }
+  #explorerSearch { width:100%; min-width:0; height:36px; padding:0; border:0; outline:none; background:var(--cp-surface); color:var(--cp-text); }
+  #explorerSearch::placeholder { color:var(--cp-text-muted); opacity:1; }
+  #folders { flex:1; min-height:0; overflow:auto; padding:8px; scrollbar-color:var(--cp-border-strong) var(--cp-bg-elevated); }
+  .folder { margin-bottom:4px; }
+  .folder summary { display:flex; align-items:center; gap:8px; padding:10px 8px; border-radius:0.625rem; cursor:pointer; list-style:none; user-select:none; }
+  .folder summary::-webkit-details-marker { display:none; }
+  .folder summary::before { content:""; flex:none; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .15s; }
+  .folder[open] > summary::before { transform:rotate(45deg); }
+  .folder-icon, .chart-icon { flex:none; width:16px; height:16px; color:var(--cp-text-soft); }
+  .folder-icon { color:var(--cp-accent); }
+  .folder-name { flex:1; min-width:0; font-weight:600; }
+  .folder ul { margin:2px 0 8px 18px; padding:0 0 0 10px; border-left:1px solid var(--cp-border); list-style:none; }
+  .chart-link { display:flex; align-items:center; gap:8px; width:100%; padding:8px; text-align:left; border:1px solid transparent; border-radius:0.625rem; background:transparent; color:var(--cp-text-muted); line-height:1.4; }
+  .chart-link span { overflow-wrap:anywhere; }
+  .folder summary:hover, .chart-link:hover { background:var(--cp-surface-soft); color:var(--cp-text); }
+  .chart-link[aria-current="page"] { color:var(--cp-accent); background:var(--cp-accent-soft); border-color:var(--cp-highlight); font-weight:600; }
+  .chart-link[aria-current="page"] .chart-icon { color:var(--cp-accent); }
+  .folder summary:focus-visible, .chart-link:focus-visible { outline:2px solid var(--cp-accent); outline-offset:-2px; }
+  #explorerEmpty { margin:16px 8px; color:var(--cp-text-muted); }
+  #explorerBackdrop { display:none; }
+  @media (max-width:720px) {
+    header { padding:8px; }
+    header h1 { border:0; padding-right:0; margin-right:auto; font-size:15px; }
+    #chartTitle { display:none; }
+    #explorer { position:absolute; inset:0 auto 0 0; width:min(288px, 85%); z-index:4; box-shadow:var(--cp-shadow); }
+    body:not(.hide-explorer) #explorerBackdrop { display:block; position:absolute; inset:0; z-index:3; border:0; border-radius:0; background:var(--cp-overlay); }
+    #info { position:absolute; inset:0 0 0 auto; width:min(330px, 100%); z-index:2; }
+  }
 </style>
 </head>
 <body class="hide-info">
@@ -183,15 +225,30 @@
     </span>
     <span id="appTitle">Knowledge Tree</span>
   </h1>
+  <button id="toggleExplorer" aria-controls="explorer" aria-expanded="true"></button>
   <select id="lang"><option value="en">English</option><option value="ko">한국어</option><option value="ja">日本語</option><option value="zh-CN" lang="zh-CN">简体中文</option></select>
-  <select id="diagram"></select>
+  <span id="chartTitle"></span>
   <select id="layout"><option value="preset"></option><option value="dagre"></option></select>
   <input id="search" size="16">
   <button id="toggleInfo"></button>
   <button id="lock"></button>
-  <span id="status"></span>
+  <span id="status" role="status"></span>
 </header>
 <div id="main">
+  <button id="explorerBackdrop" tabindex="-1" aria-hidden="true"></button>
+  <nav id="explorer" aria-labelledby="explorerTitle">
+    <div class="explorer-head">
+      <div class="explorer-heading">
+        <h2 id="explorerTitle"></h2>
+        <span id="explorerCount" role="status"></span>
+      </div>
+      <label class="explorer-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="explorerSearch" type="search" autocomplete="off" aria-controls="folders">
+      </label>
+    </div>
+    <div id="folders"></div>
+  </nav>
   <div id="wrap">
     <div id="viewport">
       <div id="cy"></div>
@@ -209,7 +266,7 @@
 </div>
 <footer>
   <span id="projectCredit">Knowledge Tree is part of Cosmopedia</span> ·
-  <span id="creatorCredit">Created by</span> <a href="https://github.com/kimtth/learn-knowledge-tree" target="_blank" rel="noopener">kimtth</a>
+  <span id="creatorCredit">Created by</span> <a href="https://github.com/kimtth/learn-cosmopedia-knowledge-tree" target="_blank" rel="noopener">kimtth</a>
 </footer>
 <script src="lib/cytoscape.min.js"></script>
 <script src="lib/cytoscape-dagre.min.js"></script>
@@ -220,6 +277,10 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const I18N = {
   ko: {
+    explore: "주제 탐색", searchSubjects: "주제 검색", searchChart: "현재 도표에서 검색",
+    noSubjects: "일치하는 주제가 없습니다.", loadError: "도표를 불러오지 못했습니다. 다시 선택해 주세요.",
+    society: "사회와 인간 행동", philosophy: "철학·종교·신화", science: "자연과학과 의학",
+    arts: "예술과 문학", mathematics: "수학·컴퓨팅·공학", history: "역사와 문명", other: "기타",
     title: "지식의 나무", consolidated: "전체 흐름", part: "페이지별", preset: "고정 배치", dagre: "자동 배치",
     search: "검색", info: "ⓘ 안내", infoTip: "안내 패널 보이기·숨기기",
     zin: "확대", zout: "축소", fit: "전체 보기", fitw: "가로 폭에 맞추기", hide: "숨기기",
@@ -236,6 +297,10 @@ const I18N = {
     back: "← 돌아가기", life: "생몰년", image: "이미지", author: "작성자", license: "라이선스", wiki: "위키백과",
   },
   en: {
+    explore: "Explore subjects", searchSubjects: "Search subjects", searchChart: "Search this chart",
+    noSubjects: "No matching subjects.", loadError: "Could not load the chart. Select it to retry.",
+    society: "Society & Human Behavior", philosophy: "Philosophy, Religion & Mythology", science: "Natural Sciences & Medicine",
+    arts: "Arts & Literature", mathematics: "Mathematics, Computing & Engineering", history: "History & Civilizations", other: "Other subjects",
     title: "Knowledge Tree", consolidated: "Complete flow", part: "Per page", preset: "Fixed layout", dagre: "Auto layout",
     search: "Search", info: "ⓘ About", infoTip: "Show or hide the side panel",
     zin: "Zoom in", zout: "Zoom out", fit: "Show the whole diagram", fitw: "Fit to width", hide: "Hide",
@@ -252,6 +317,10 @@ const I18N = {
     back: "← back", life: "Life", image: "Image", author: "Author", license: "License", wiki: "Wikipedia (ko)",
   },
   ja: {
+    explore: "分野を探す", searchSubjects: "分野を検索", searchChart: "この図を検索",
+    noSubjects: "一致する分野がありません。", loadError: "図を読み込めませんでした。もう一度選択してください。",
+    society: "社会と人間行動", philosophy: "哲学・宗教・神話", science: "自然科学と医学",
+    arts: "芸術と文学", mathematics: "数学・コンピューティング・工学", history: "歴史と文明", other: "その他の分野",
     title: "知識の木", consolidated: "全体の流れ", part: "ページ別", preset: "固定配置", dagre: "自動配置",
     search: "検索", info: "ⓘ 案内", infoTip: "案内パネルの表示・非表示",
     zin: "拡大", zout: "縮小", fit: "全体を表示", fitw: "横幅に合わせる", hide: "隠す",
@@ -268,6 +337,10 @@ const I18N = {
     back: "← 戻る", life: "生没年", image: "画像", author: "作者", license: "ライセンス", wiki: "ウィキペディア",
   },
   "zh-CN": {
+    explore: "浏览学科", searchSubjects: "搜索学科", searchChart: "搜索当前图表",
+    noSubjects: "没有匹配的学科。", loadError: "无法加载图表。请重新选择以重试。",
+    society: "社会与人类行为", philosophy: "哲学、宗教与神话", science: "自然科学与医学",
+    arts: "艺术与文学", mathematics: "数学、计算与工程", history: "历史与文明", other: "其他学科",
     title: "知识树", consolidated: "完整脉络", part: "单页", preset: "固定布局", dagre: "自动布局",
     search: "搜索", info: "ⓘ 说明", infoTip: "显示或隐藏侧栏",
     zin: "放大", zout: "缩小", fit: "显示完整图表", fitw: "适应宽度", hide: "隐藏",
@@ -291,7 +364,11 @@ function applyLang() {
   document.documentElement.lang = L;
   $("appTitle").textContent = t("title");
   $("layout").options[0].text = t("preset"); $("layout").options[1].text = t("dagre");
-  $("search").placeholder = t("search");
+  $("search").placeholder = t("searchChart"); $("search").setAttribute("aria-label", t("searchChart"));
+  $("explorerTitle").textContent = t("explore");
+  $("toggleExplorer").textContent = t("explore");
+  $("explorerSearch").placeholder = t("searchSubjects");
+  $("explorerSearch").setAttribute("aria-label", t("searchSubjects"));
   $("toggleInfo").textContent = t("info"); $("toggleInfo").title = t("infoTip");
   $("zin").title = t("zin"); $("zout").title = t("zout"); $("fit").title = t("fit"); $("fitw").title = t("fitw");
   $("lock").title = t("lockTip"); $("lock").textContent = t(locked ? "locked" : "unlocked");
@@ -383,25 +460,93 @@ function linkify(s) { return esc(s).replace(/https?:\/\/[^\s)]+/g, (u) => `<a hr
 // Shown in the list: every consolidated diagram, and per-page diagrams that no consolidated diagram covers.
 // The displayed name is the topic only: the file name, such as "건축" or "Architecture".
 const shortTitle = (d) => d.name || d.title;
+const SUBJECT_GROUPS = {
+  society: ["Academic Disciplines", "Cultural Anthropology", "Economics", "Educational Theory", "International Relations", "Legal Scholarship", "Linguistics", "Management Studies", "Military Strategy", "Political Science", "Psychoanalysis", "Psychology", "Sociology"],
+  philosophy: ["Bible", "Buddhist Thought", "Chinese Thought", "Christian Denominations", "Christian Theology", "Greek and Roman Mythology", "Indian Philosophy", "Islamic Philosophy", "Korean Thought", "Myth Studies", "Philosophy of Science", "Religious Studies", "Western Philosophy"],
+  science: ["Astronomy", "Biology", "Chemistry", "Geography", "Geologic Time Scale", "Geology", "Medicine", "Modern Biology", "Neuroscience", "Physics", "Tree of Life"],
+  arts: ["Architecture", "Art History", "Art Styles", "Cinema", "Dance", "Japanese Cinema", "Literature", "Modern and Contemporary Japanese Literature", "Music", "Photography", "Theatre"],
+  mathematics: ["Computer Science", "Engineering", "Engineering Mathematics", "Logic", "Mathematics", "Statistics"],
+  history: ["Archaeology", "Chinese Dynasties", "Historiography", "Language Families", "World History"],
+};
+const englishSubjects = new Map(KT_INDEX.filter((d) => d.lang === "en" && !d.hidden).map((d) => [d.key, shortTitle(d)]));
+const subjectGroups = new Map(Object.entries(SUBJECT_GROUPS).flatMap(([group, names]) => names.map((name) => [name, group])));
+const folderIcon = '<svg class="folder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg>';
+const chartIcon = '<svg class="chart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8M8 16h6"/></svg>';
+const groupOf = (d) => subjectGroups.get(englishSubjects.get(d.key)) || "other";
+let diagramItems = [], selectedSlug = "";
+const expandedGroups = new Set();
+
+function renderExplorer() {
+  const q = $("explorerSearch").value.trim().toLocaleLowerCase($("lang").value);
+  let count = 0;
+  $("folders").innerHTML = [...Object.keys(SUBJECT_GROUPS), "other"].map((group) => {
+    const items = diagramItems.filter((d) => groupOf(d) === group);
+    const matches = items.filter((d) => [shortTitle(d), englishSubjects.get(d.key), t(group), I18N.en[group]]
+      .some((value) => String(value || "").toLocaleLowerCase($("lang").value).includes(q)));
+    count += matches.length;
+    if (!matches.length) return "";
+    return `<details class="folder" data-group="${group}"${q || expandedGroups.has(group) ? " open" : ""}>
+      <summary>${folderIcon}<span class="folder-name">${esc(t(group))}</span><span class="folder-count">${matches.length}</span></summary>
+      <ul>${matches.map((d) => `<li><button class="chart-link" data-slug="${esc(d.slug)}" title="${esc(d.title)}"${d.slug === selectedSlug ? ' aria-current="page"' : ""}>${chartIcon}<span>${esc(shortTitle(d))}</span></button></li>`).join("")}</ul>
+    </details>`;
+  }).join("") || `<p id="explorerEmpty">${esc(t("noSubjects"))}</p>`;
+  $("explorerCount").textContent = q ? `${count} / ${diagramItems.length}` : String(count);
+  for (const folder of $("folders").querySelectorAll("details")) {
+    folder.addEventListener("toggle", () => {
+      if (!$("explorerSearch").value.trim()) {
+        if (folder.open) expandedGroups.add(folder.dataset.group);
+        else expandedGroups.delete(folder.dataset.group);
+      }
+    });
+  }
+}
+
 function fillDiagrams() {
   const lang = $("lang").value;
-  const items = KT_INDEX.filter((d) => d.lang === lang && !d.hidden)
-    .map((d) => ({ ...d, label: shortTitle(d) }))
-    .sort((a, b) => a.label.localeCompare(b.label, lang));
-  $("diagram").innerHTML = items.map((d) => `<option value="${esc(d.slug)}">${esc(d.label)}${d.images ? ` · ${d.images}📷` : ""}</option>`).join("");
+  diagramItems = KT_INDEX.filter((d) => d.lang === lang && !d.hidden)
+    .sort((a, b) => shortTitle(a).localeCompare(shortTitle(b), lang));
   const want = new URLSearchParams(location.hash.slice(1)).get("d");
-  if (want && items.some((d) => d.slug === want)) $("diagram").value = want;
-  load($("diagram").value);
+  selectedSlug = diagramItems.find((d) => d.slug === want)?.slug || diagramItems[0]?.slug || "";
+  const selected = diagramItems.find((d) => d.slug === selectedSlug);
+  if (selected) expandedGroups.add(groupOf(selected));
+  renderExplorer();
+  load(selectedSlug);
 }
 
 function load(slug) {
   if (!slug) return;
+  selectedSlug = slug;
+  const selected = diagramItems.find((d) => d.slug === slug);
+  if (selected) {
+    const group = groupOf(selected);
+    expandedGroups.add(group);
+    const folder = $("folders").querySelector(`[data-group="${group}"]`);
+    if (folder) folder.open = true;
+  }
+  $("chartTitle").textContent = selected ? shortTitle(selected) : "";
+  $("chartTitle").title = selected?.title || "";
+  for (const button of $("folders").querySelectorAll("[data-slug]")) {
+    if (button.dataset.slug === slug) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  }
   history.replaceState(null, "", "#d=" + encodeURIComponent(slug));
   if (window.KT_DATA && KT_DATA[slug]) return render(KT_DATA[slug]);
   $("status").textContent = t("loading");
   const s = document.createElement("script");
   s.src = `data/${encodeURIComponent(slug)}.js`;
-  s.onload = () => render(KT_DATA[slug]);
+  const failed = () => {
+    if (selectedSlug === slug) {
+      $("status").textContent = t("loadError");
+      keepView = null;
+    }
+    s.remove();
+  };
+  s.onload = () => {
+    if (!window.KT_DATA?.[slug]) return failed();
+    if (selectedSlug === slug) render(KT_DATA[slug]);
+    s.remove();
+  };
+  s.onerror = failed;
   document.body.appendChild(s);
 }
 
@@ -526,6 +671,7 @@ function updateGraphBounds() {
 
 function render(data) {
   current = data;
+  $("search").value = "";
   $("status").textContent = "";
   const heading = data.lang === "zh-CN" ? data.title : data.file.split("/").pop().replace(/\.md$/, "");
   document.title = heading + " · " + t("title");
@@ -703,9 +849,32 @@ function setInfo(open) {
   if (cy) cy.resize();
 }
 $("toggleInfo").onclick = () => setInfo(document.body.classList.contains("hide-info"));
+function setExplorer(open) {
+  document.body.classList.toggle("hide-explorer", !open);
+  $("toggleExplorer").setAttribute("aria-expanded", String(open));
+}
+$("toggleExplorer").onclick = () => setExplorer(document.body.classList.contains("hide-explorer"));
+$("explorerBackdrop").onclick = () => setExplorer(false);
+$("explorer").addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    setExplorer(false);
+    $("toggleExplorer").focus();
+  }
+});
+$("explorerSearch").oninput = renderExplorer;
+$("folders").onclick = (e) => {
+  const button = e.target.closest("[data-slug]");
+  if (!button) return;
+  keepView = null;
+  load(button.dataset.slug);
+  if (window.matchMedia("(max-width:720px)").matches) {
+    setExplorer(false);
+    $("toggleExplorer").focus();
+  }
+};
 $("lang").onchange = () => {
   // Keep the same diagram (its counterpart in the new language) and the same zoom and position.
-  const cur = KT_INDEX.find((d) => d.slug === $("diagram").value);
+  const cur = KT_INDEX.find((d) => d.slug === selectedSlug);
   const twin = cur && KT_INDEX.find((d) => d.lang === $("lang").value && d.key === cur.key);
   if (twin) {
     history.replaceState(null, "", "#d=" + encodeURIComponent(twin.slug));
@@ -714,7 +883,6 @@ $("lang").onchange = () => {
   applyLang();
   fillDiagrams();
 };
-$("diagram").onchange = () => load($("diagram").value);
 $("layout").onchange = () => { if (current) { $("status").textContent = t("layout"); setTimeout(() => render(current), 30); } };
 $("fit").onclick = () => cy && cy.animate({ fit: { padding: 30 } }, { duration: 250 });
 // Fit the diagram's width to the screen and keep the current vertical place (top if it was off-screen).
@@ -740,6 +908,7 @@ $("search").oninput = () => {
 };
 applyLang();
 setInfo(false);
+setExplorer(!window.matchMedia("(max-width:720px)").matches);
 new ResizeObserver(() => { if (cy) cy.resize(); }).observe($("viewport"));
 fillDiagrams();
 </script>

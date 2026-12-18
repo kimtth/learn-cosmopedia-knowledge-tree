@@ -10,7 +10,10 @@ Expand-Archive -LiteralPath sources\img.zip -DestinationPath viewer
 
 ## What you can do
 
-- Pick a language (English, Korean, Japanese, or Simplified Chinese) and a subject. Switching the language keeps the same chart.
+- Browse subjects in the left explorer, organized into expandable folders by area. Search above the folders to filter subjects by name or area; English subject names also work in other languages.
+- Select a subject to open its real chart. Pick a language (English, Korean, Japanese, or Simplified Chinese) to keep the same chart and view in that language.
+- Use **Explore subjects** to hide or show the explorer. On small screens it opens over the chart and closes when you select a subject. Press `Escape` inside the explorer to close it.
+- Use **Search this chart** in the toolbar to highlight matching items within the current diagram, independently of the subject search.
 - Click a person, building or artwork. The side panel shows a short Wikipedia summary, the life years, and the image source and license.
 - Use the diagram's horizontal and vertical scrollbars to move around. Zoom with the buttons or `Ctrl` + mouse wheel.
 - Hover over a person to highlight the links.

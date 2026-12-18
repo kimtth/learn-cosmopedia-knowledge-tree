@@ -6920,6 +6920,7 @@
   "Ming dynasty (1368–1644)": "Q9903",
   "Qing dynasty (1636/1644–1912)": "Q8733",
   "Republic of China (1912–1949)": "Q13426199",
+  "Republican era in mainland China (1912–1949)": "Q13426199",
   "Edwin Smith Papyrus (17th century BC)": "Q842363",
   "Phineas Gage (1823–1860)": "Q316742",
   "Paul Broca (1824–1880)": "Q311276",
@@ -7102,7 +7103,8 @@
   "Dissolution of the Soviet Union (1991)": "Q5167679",
   "European Union (1993)": "Q458",
   "Information Age (mid-20th century–)": "Q956129",
-  "Climate change (since the Industrial Revolution)": "Q125928"
+  "Climate change (since the Industrial Revolution)": "Q125928",
+  "People's Republic of China (1949–present)": "Q148"
  },
  "people": {
   "Q101638": {
@@ -50867,6 +50869,26 @@
    "label_zh": "气候变化",
    "desc_zh": "气候在一段时间内的波动变化",
    "zhwiki": "氣候變化"
+  },
+  "Q148": {
+   "label": "People's Republic of China",
+   "label_ko": "중화인민공화국",
+   "desc": "country in East Asia",
+   "enwiki": "China",
+   "kowiki": "중화인민공화국",
+   "years": "–",
+   "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Flag_of_the_People%27s_Republic_of_China.svg/120px-Flag_of_the_People%27s_Republic_of_China.svg.png",
+   "file_page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_China.svg",
+   "license": "Public domain",
+   "license_url": null,
+   "artist": "Zeng Liansong",
+   "file": "Flag of the People's Republic of China.svg",
+   "img": "img/Q148.jpg",
+   "label_ja": "中華人民共和国",
+   "jawiki": "中華人民共和国",
+   "label_zh": "中华人民共和国",
+   "desc_zh": "东亚国家",
+   "zhwiki": "中华人民共和国"
   }
  },
  "works": [
@@ -51334,6 +51356,7 @@
   "Q5167679",
   "Q458",
   "Q956129",
-  "Q125928"
+  "Q125928",
+  "Q148"
  ]
 }
