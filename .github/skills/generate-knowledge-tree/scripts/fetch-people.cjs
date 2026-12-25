@@ -26,7 +26,10 @@ async function getJson(url) {
     await sleep(2000 * (i + 1));
   }
 }
-const strip = (html) => (html || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", "#x27": "'", nbsp: " " };
+// Commons metadata is HTML; records hold plain text because the viewer escapes it again.
+const strip = (html) => (html || "").replace(/<[^>]*>/g, "").replace(/&(amp|lt|gt|quot|#39|#x27|nbsp);/g, (_, e) => ENTITIES[e])
+  .replace(/\s+/g, " ").trim();
 
 function formatYears(claims, prop) {
   const years = (claims[prop] || []).map((c) => c.mainsnak.datavalue?.value?.time).filter(Boolean)
@@ -122,7 +125,7 @@ async function main() {
   const args = process.argv.slice(2);
   const mapAt = args.indexOf("--map");
   const map = mapAt >= 0 ? JSON.parse(fs.readFileSync(args[mapAt + 1], "utf8").replace(/^\uFEFF/, "")) : {};
-  const charts = args.filter((a, i) => a.endsWith(".md") && i !== mapAt + 1);
+  const charts = args.filter((a, i) => a.endsWith(".md") && (mapAt < 0 || i !== mapAt + 1));
   if (!charts.length) throw new Error("usage: fetch-people.cjs [--map map.json] [--refresh] chart.md ...");
 
   const text = fs.readFileSync(PEOPLE, "utf8");
@@ -133,6 +136,7 @@ async function main() {
     data.lines[line] = qid;
   }
   for (const qid of map.works || []) if (!data.works.includes(qid)) data.works.push(qid);
+  for (const p of Object.values(data.people)) if (p.artist) p.artist = strip(p.artist);
 
   const wanted = new Set();
   for (const file of charts) {

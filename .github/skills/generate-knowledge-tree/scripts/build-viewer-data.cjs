@@ -212,6 +212,7 @@ function updateIndexes(results, people) {
       added.push(q);
     }
   }
+  for (const [q, p] of Object.entries(kt)) if (p.artist) p.artist = people.people[q]?.artist || p.artist;
   fs.writeFileSync(mainFile, `window.KT_INDEX=${JSON.stringify(index)};${eol}window.KT_PEOPLE=${JSON.stringify(kt)};${eol}`);
   fs.writeFileSync(zhFile, `window.KT_INDEX.push(...${JSON.stringify(zhIndex)});\n`);
   return { kt, added };
@@ -223,7 +224,8 @@ function updateCredits(kt) {
   const text = fs.readFileSync(file, "utf8");
   const eol = text.includes("\r\n") ? "\r\n" : "\n";
   const start = text.indexOf("<tr><td>"), end = text.lastIndexOf("</table>");
-  const rows = text.slice(start, end).split(/\r?\n/).filter(Boolean);
+  // Older rows escaped author names that already held "&amp;".
+  const rows = text.slice(start, end).split(/\r?\n/).filter(Boolean).map((r) => r.replace(/&amp;amp;/g, "&amp;"));
   const have = new Set(rows.map((r) => (r.match(/wikidata\.org\/wiki\/(Q\d+)/) || [])[1]));
   for (const [q, p] of Object.entries(kt)) {
     if (!p.img || have.has(q)) continue;
